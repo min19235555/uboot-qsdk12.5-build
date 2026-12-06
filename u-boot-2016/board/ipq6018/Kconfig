@@ -122,4 +122,10 @@ config TARGET_IPQ6018_ZN_M2
     help
       Enable support for ZN M2 board
 
+config TARGET_IPQ6018_ZMTEL_CN5100
+    bool "ZMTel CN5100 board support"
+	default n
+    help
+      Enable support for ZMTel CN5100 board
+
 endif # ARCH_IPQ6018

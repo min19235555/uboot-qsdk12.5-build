@@ -46,6 +46,7 @@ on:
           - xiaomi_ax9000
           - xiaomi_be3600-pro
           - zn_m2
+          - zmtel_cn5100
         default: 'all'
       CREATE_RELEASE:
         description: '发布到 GitHub Release'

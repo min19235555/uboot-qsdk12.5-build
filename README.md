@@ -59,6 +59,7 @@
 | IPQ60xx | SY Y6010                    | sy_y6010          |                              |
 | IPQ60xx | Xiaomi AX1800               | xiaomi_ax1800     | 待测试                        |
 | IPQ60xx | ZN M2                       | zn_m2             |                              |
+| IPQ60xx | ZMTel CN5100                | zmtel_cn5100      | 新增适配                     |
 | IPQ807x | Aliyun AP8220               | aliyun_ap8220     |                              |
 | IPQ807x | Cradlepoint E320            | cradlepoint_e320  | 待测试；原机 CPU 有锁，需更换无锁 CPU 才能刷写此 U-Boot |
 | IPQ807x | Inseego FG2000              | inseego_fg2000    | 5G 网口未驱动                |
@@ -177,6 +178,7 @@ sudo ./build.sh install_deps
     sy_y6010                  SY Y6010
     xiaomi_ax1800             Xiaomi AX1800
     zn_m2                     ZN M2
+    zmtel_cn5100              ZMTel CN5100
 
   ipq807x:
     aliyun_ap8220             Aliyun AP8220
