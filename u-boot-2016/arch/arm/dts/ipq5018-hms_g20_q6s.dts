@@ -1,0 +1,69 @@
+/*
+ * Copyright (c) 2016-2020, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ */
+
+/*
+ * HMS G20-Q6S (IPQ5018 + QCN6122 + QCA8337), derived from the
+ * AP-MP03.5-C1 reference board (machid 0x08040004).
+ */
+#include "ipq5018-mp03.5-c1.dts"
+
+/ {
+	host_name = "HMS G20-Q6S";
+	model = "ipq5018-hms_g20_q6s";
+	compatible = "hms,g20-q6s", "qca,ipq5018";
+	machid = <0x8040004>;
+	config_name = "config@mp03.5-c1", "config-mp03.5-c1";
+
+	keys {
+		compatible = "gpio-keys";
+
+		reset {
+			gpio = <31>;
+			func = <0>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_PULL_UP>;
+			oe = <GPIO_OE_DISABLE>;
+			active_level = <GPIO_ACTIVE_LOW>;
+		};
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led_wlan {
+			label = "wlan_led";
+			gpio = <19>;
+			func = <0>;
+			out = <GPIO_OUT_LOW>;
+			drvstr = <GPIO_8MA>;
+			pull = <GPIO_PULL_DOWN>;
+			oe = <GPIO_OE_ENABLE>;
+			active_level = <GPIO_ACTIVE_HIGH>;
+		};
+	};
+
+	gmac_cfg {
+		ext_mdio_gpio = <36 37>;
+
+		gmac1_cfg {
+			unit = <0>;
+			base = <0x39C00000>;
+			phy_address = <7>;
+		};
+
+		gmac2_cfg {
+			unit = <1>;
+			base = <0x39D00000>;
+			mac_pwr = <0xaa545>;
+			s17c_switch_enable = <1>;
+			switch_port_count = <4>;
+			switch_phy_address = <0 1 2 3>;
+			switch_gpio = <39>;
+		};
+	};
+};

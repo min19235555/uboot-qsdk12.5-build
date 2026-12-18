@@ -64,6 +64,7 @@ get_platform_config() {
 # 设备配置:
 # 格式: "平台:设备名:配置名:友好名"
 DEVICE_LIST=(
+    "ipq50xx:hms_g20-q6s:ipq5018_hms_g20_q6s:HMS G20-Q6S"
     "ipq50xx:cmcc_mr3000d-ci:ipq5018_cmcc_mr3000d_ci:CMCC MR3000D-CI"
     "ipq50xx:cmcc_pz-l8:ipq5018_cmcc_pz_l8:CMCC PZ-L8"
     "ipq50xx:cmcc_rax3000q:ipq5018_cmcc_rax3000q:CMCC RAX3000Q(Y)"
