@@ -190,8 +190,6 @@ dtb-$(CONFIG_TARGET_IPQ807x_XIAOMI_AX3600)     += ipq807x-xiaomi_ax3600.dtb
 dtb-$(CONFIG_TARGET_IPQ807x_XIAOMI_AX9000)     += ipq807x-xiaomi_ax9000.dtb
 
 ifdef CONFIG_INCLUDE_EXTRA_DTB
-dtb-$(CONFIG_TARGET_IPQ5018_HMS_G20_Q6S)       += ipq5018-mp03.5-c1.dtb \
-												  ipq5018-cmcc_mr3000d-ci.dtb
 dtb-$(CONFIG_TARGET_IPQ5018_CMCC_MR3000D_CI)   += ipq5018-jdcloud_ax3000.dtb \
 												  ipq5018-cucc_vs010.dtb
 dtb-$(CONFIG_TARGET_IPQ5018_CMCC_PZ_L8)        += ipq5018-cmcc_mr3000d-ci.dtb \
