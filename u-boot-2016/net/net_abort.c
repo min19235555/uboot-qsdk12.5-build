@@ -141,8 +141,10 @@ void net_abort_finish(void)
 	if (net_abort_pkt_received) {
 		net_abort_reply();
 		puts("Net abort packet received, enter web failsafe mode\n");
-		run_command("httpd", 0);
-		cli_loop();
+		while (1) {
+			run_command("httpd", 0);
+			mdelay(100);
+		}
 	}
 
 	eth_halt();

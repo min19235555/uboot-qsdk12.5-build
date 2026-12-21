@@ -82,7 +82,7 @@ static void print_greeting_message(void)
 	printf("URL: http://%u.%u.%u.%u/\n",
 	       (ip >> 24) & 0xFF, (ip >> 16) & 0xFF,
 	       (ip >> 8) & 0xFF, ip & 0xFF);
-	printf("\nPress Ctrl+C to exit\n\n");
+	printf("\n");
 }
 
 static int failsafe_loop(void)
@@ -128,6 +128,9 @@ static int failsafe_loop(void)
 	tcp_done = false;
 	auto_action_pending = false;
 
+	/* Ignore console input (Ctrl+C / UART RX noise) while web failsafe is running */
+	disable_ctrlc(1);
+
 	tcp_reset_all_conn();
 
 	tcp_start();
@@ -152,12 +155,9 @@ static int failsafe_loop(void)
 #if defined(CONFIG_ARCH_IPQ5332) || defined(CONFIG_ARCH_IPQ9574)
 		ppe_keep_alive();
 #endif /* CONFIG_ARCH_IPQ5332 || CONFIG_ARCH_IPQ9574 */
-
-		if (ctrlc()) {
-			puts("\nAbort\n");
-			break;
-		}
 	}
+
+	disable_ctrlc(0);
 
 #ifdef CONFIG_DHCPD
 	if (dhcpd_is_running())

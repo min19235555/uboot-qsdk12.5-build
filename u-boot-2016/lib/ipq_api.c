@@ -164,10 +164,15 @@ static bool check_9008_mode_and_failsafe_env(void)
 {
 	ulong ts;
 	int counter = 3;
-	bool led_state_on, abort = false;
+	bool led_state_on, abort = false, allow_abort;
+	const char *failsafe_mode;
 
 	if (!is_9008_mode() && !failsafe_env_exists())
 		return false;
+
+	/* In failsafe=always mode, ignore serial RX noise (any byte would abort to CLI) */
+	failsafe_mode = getenv("failsafe");
+	allow_abort = !(failsafe_mode && !strcmp(failsafe_mode, "always"));
 
 	puts(is_9008_mode() ? "currently in 9008 mode" : "failsafe env variable defined");
 	printf(", enter web failsafe mode after: %-2d", counter);
@@ -180,7 +185,7 @@ static bool check_9008_mode_and_failsafe_env(void)
 		led_off("power_led");
 
 		do {
-			if (tstc()) { /* we got a key press	*/
+			if (allow_abort && tstc()) { /* we got a key press	*/
 				abort = true;
 				counter = 0;
 				(void) getc(); /* consume input	*/
@@ -210,8 +215,11 @@ void do_httpd_check(void)
 {
 	if (check_9008_mode_and_failsafe_env() ||
 		is_any_button_pressed_for_enough_time()) {
-		run_command("httpd", 0);
-		cli_loop();
+		/* Keep web failsafe available; restart httpd if it ever exits unexpectedly */
+		while (1) {
+			run_command("httpd", 0);
+			mdelay(100);
+		}
 	}
 }
 

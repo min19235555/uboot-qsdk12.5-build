@@ -1009,8 +1009,10 @@ static int do_bootipq(cmd_tbl_t *cmdtp, int flag, int argc, char *const argv[])
 	if (ret == CMD_RET_FAILURE) {
 #ifdef CONFIG_HTTPD
 	puts("bootipq failed, enter web failsafe mode\n");
-	run_command("httpd", 0);
-	cli_loop();
+	while (1) {
+		run_command("httpd", 0);
+		mdelay(100);
+	}
 #else
 #if !defined(CONFIG_IPQ5332) && !defined(CONFIG_IPQ9574)
 #ifdef CONFIG_IPQ_ETH_INIT_DEFER
